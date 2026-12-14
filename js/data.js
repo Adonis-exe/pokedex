@@ -40,6 +40,8 @@ const STAT_LABELS = {
  */
 function formatNumber(id) {
   // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatNumber ».
+  // Strind(id) converti id en str
+  // str.padStart ajoute des charactère au début d'un str
   return String(id).padStart(3, "0")
 }
 
@@ -63,6 +65,7 @@ function formatNumber(id) {
  */
 function getFrenchName(names) {
   // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getFrenchName ».
+
 }
 
 /**
