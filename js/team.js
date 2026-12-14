@@ -45,7 +45,7 @@ function isInTeam(id) {
  * @param {number} id
  */
 function removeFromTeam(id) {
-  // TODO ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 3, section « removeFromTeam ».
+  team = team.filter((memberId) => memberId !== id);
 }
 
 /**
@@ -104,7 +104,21 @@ function showDetailMessage(text) {
  * @param {Pokemon} pokemon
  */
 function updateTeamButton(pokemon) {
-  // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 3, section « updateTeamButton ».
+  const button = document.querySelector('#team-toggle');
+  button.classList.remove('button-outline');
+  button.disabled = false;
+  showDetailMessage('');
+
+  if (isInTeam(pokemon.id)) {
+    button.textContent = "Dans l'équipe · Retirer";
+    button.classList.add('button-outline');
+  } else if (team.length >= TEAM_MAX) {
+    button.textContent = "Ajouter à l'équipe";
+    button.disabled = true;
+    showDetailMessage(`Équipe complète (${TEAM_MAX}/${TEAM_MAX}) : retirez un Pokémon depuis Mon équipe.`);
+  } else {
+    button.textContent = "Ajouter à l'équipe";
+  }
 }
 
 /**
@@ -124,8 +138,24 @@ function updateTeamButton(pokemon) {
  *   - c'est la seule fonction qui affiche l'équipe : après elle, tout l'écran dit la même chose que team.
  */
 function renderTeam() {
-  // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 3, section « renderTeam ».
-  // TODO ★★★ Les emplacements de « Mon équipe » : voir la spécification au-dessus de cette fonction. Indices : page de l'étape 3, section « Les emplacements ».
+  document.querySelector('#team-count').textContent = team.length;
+  document.querySelector('#team-count-badge').textContent = team.length;
+
+  document.querySelectorAll('.card').forEach((card) => {
+    card.classList.toggle('card-in-team', isInTeam(Number(card.dataset.id)));
+  });
+
+  document.querySelector('#team-form button').disabled = team.length === 0;
+
+  const members = team.map((id) => allPokemons.find((pokemon) => pokemon.id === id));
+  const slots = document.querySelector('#team-slots');
+  slots.innerHTML = '';
+  members.forEach((pokemon) => slots.append(createSlot(pokemon)));
+  for (let i = members.length; i < TEAM_MAX; i++) {
+    slots.append(createEmptySlot());
+  }
+
+  renderSummary(members);
 }
 
 /**
