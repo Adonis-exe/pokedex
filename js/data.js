@@ -197,6 +197,12 @@ function getDescription(descriptions) {
  */
 function getTypes(rawTypes, typesList) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getTypes et getAbilities ».
+  list = []
+  rawTypes.forEach(type => {
+    type_fr = typesList.find(tipe => tipe.name === type.type).names.fr
+    list.push({key: type.type, label: type_fr})
+  })
+  return list
 }
 
 /**
