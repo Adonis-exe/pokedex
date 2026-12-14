@@ -231,6 +231,11 @@ function getTypes(rawTypes, typesList) {
  */
 function getAbilities(rawAbilities, abilitiesList) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getTypes et getAbilities ».
+  list = []
+  rawAbilities.forEach(ab => {
+      list.push(abilitiesList.find(ability => ability.name === ab.ability).names.fr)
+  })
+  return list
 }
 
 /**
