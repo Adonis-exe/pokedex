@@ -266,6 +266,11 @@ function getAbilities(rawAbilities, abilitiesList) {
  */
 function getStats(rawStats) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getStats ».
+  list = []
+  rawStats.forEach(stat => {
+    list.push({key: stat.stat, label: STAT_LABELS[stat.stat], value: stat.base_stat})
+  })
+  return list
 }
 
 /**
