@@ -115,7 +115,7 @@ function getImage(sprites) {
 function formatHeight(decimeters) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatHeight et formatWeight ».
   meters = decimeters / 10
-  return meters.toLocaleString("fr-FR") + " m"
+  return meters.toLocaleString("fr-FR", {minimumFractionDigits: 1}) + " m"
 }
 
 /**
@@ -134,6 +134,8 @@ function formatHeight(decimeters) {
  */
 function formatWeight(hectograms) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatHeight et formatWeight ».
+  kg = hectograms / 10
+  return kg.toLocaleString("fr-FR", {minimumFractionDigits: 1}) + " kg"
 }
 
 /**
