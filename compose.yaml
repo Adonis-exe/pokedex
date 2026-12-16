@@ -11,10 +11,18 @@ services:
     volumes:
       - db-data:/var/lib/mysql
       - ./database:/docker-entrypoint-initdb.d:ro
+
+  app:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_PASSWORD: pokedex
  
   # TODO ★ step 9 « L'application en compose » : … (le TODO de cet après-midi, laisse-le)
  
 volumes:
   db-data:
 
-# TODO ★★ step 8 « La base en compose » : declare the volume here.
+
